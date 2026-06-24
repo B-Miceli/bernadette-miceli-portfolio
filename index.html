@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bernadette Miceli</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a2744;
+    --white: #ffffff;
+    --off: #eef1f7;
+    --mid: #6b7a99;
+    --rule: #d4daea;
+    --accent: #4a6fa5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--ink);
+    z-index: 100;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .hero {
+    background: var(--ink);
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: 'BM';
+    position: absolute;
+    right: -20px;
+    bottom: -60px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28vw;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; }
+
+  .hero-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    line-height: 0.92;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 36px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-contact {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .hero-contact a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-right: -1px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .hero-contact a:first-child { border-radius: 2px 0 0 2px; }
+  .hero-contact a:last-child { border-radius: 0 2px 2px 0; }
+  .hero-contact a:hover { background: var(--white); color: var(--ink); }
+
+  .section-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 48px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+
+  .section-head h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 2.8rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .section-head .tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    border: 1px solid var(--rule);
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .card {
+    background: var(--white);
+    padding: 22px 24px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: background 0.15s;
+  }
+
+  .card:hover { background: var(--off); }
+  .card:hover .card-arrow { color: var(--accent); }
+
+  .card-tag {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--ink);
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .card-sub {
+    font-size: 0.8rem;
+    color: var(--mid);
+    font-weight: 300;
+  }
+
+  .card-arrow {
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+
+  .card-featured {
+    grid-column: 1 / -1;
+    background: var(--ink);
+    padding: 32px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .card-featured:hover { background: #22305a; }
+  .card-featured .card-tag { color: rgba(255,255,255,0.4); }
+  .card-featured .card-title { color: var(--white); font-size: 1.5rem; }
+  .card-featured .card-arrow { color: var(--accent); padding-top: 0; }
+  .card-featured:hover .card-arrow { color: var(--white); }
+
+  .subsection-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    padding: 10px 0 10px;
+    margin-top: 24px;
+    margin-bottom: 0;
+    border-top: 1px solid var(--rule);
+    display: block;
+  }
+
+  .subsection-label:first-of-type {
+    margin-top: 0;
+    border-top: none;
+  }
+
+  .ebooks-block { border: 1px solid var(--rule); }
+
+  .ebook-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 28px;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid var(--rule);
+    gap: 20px;
+    transition: background 0.15s;
+  }
+
+  .ebook-row:last-child { border-bottom: none; }
+  .ebook-row:hover { background: var(--off); }
+  .ebook-row:hover .ebook-arrow { color: var(--accent); }
+
+  .ebook-meta { flex: 1; }
+  .ebook-meta .card-tag { margin-bottom: 4px; }
+  .ebook-meta .card-title { font-size: 1.1rem; }
+  .ebook-meta p { font-size: 0.82rem; color: var(--mid); margin-top: 4px; font-weight: 300; }
+
+  .ebook-arrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.35);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-align: center;
+    padding: 32px 48px;
+    margin-top: 80px;
+  }
+
+  @media (max-width: 640px) {
+    nav, .hero { padding-left: 24px; padding-right: 24px; }
+    .section-wrap { padding: 48px 24px; }
+    .card-featured { flex-direction: column; }
+    .nav-links { display: none; }
+    footer { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Bernadette Miceli</span>
+  <ul class="nav-links">
+    <li><a href="#video">Video</a></li>
+    <li><a href="#social">Social</a></li>
+    <li><a href="#hjfc">HJFC</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#ebooks">eBooks</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-label">Portfolio &mdash; Melbourne</span>
+    <h1>Marketing,<br>Content &amp;<br><em>Comms.</em></h1>
+    <p class="hero-desc">20+ years across brand, content, digital, video and copywriting. I build things that work and write things people actually read.</p>
+    <div class="hero-contact">
+      <a href="mailto:ms.bmiceli@gmail.com">ms.bmiceli@gmail.com</a>
+      <a href="https://linkedin.com/in/bernadette-miceli" target="_blank">LinkedIn</a>
+      <a href="tel:0414657681">0414 657 681</a>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO -->
+<div class="section-wrap" id="video">
+  <div class="section-head">
+    <h2>Video</h2>
+    <span class="tag">Production</span>
+  </div>
+  <div class="grid">
+
+    <a class="card card-featured" href="https://www.youtube.com/watch?v=49rtEVHc9XY" target="_blank">
+      <div>
+        <p class="card-tag">Clicks IT Recruitment &mdash; YouTube</p>
+        <p class="card-title">Brand video &mdash; concept, script, film &amp; edit</p>
+      </div>
+      <span class="card-arrow">Watch &rarr;</span>
+    </a>
+
+    <a class="card" href="https://www.youtube.com/watch?v=0Tb-R4QshkQ" target="_blank">
+      <p class="card-tag">YouTube &mdash; Doogue + George</p>
+      <p class="card-title">Police Interviews &mdash; Dos and Don'ts</p>
+      <p class="card-arrow">Watch &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.youtube.com/watch?v=SEOTBmsYKfo" target="_blank">
+      <p class="card-tag">YouTube &mdash; Doogue + George</p>
+      <p class="card-title">Justice Has Two Sides. We're On Yours.</p>
+      <p class="card-arrow">Watch &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.youtube.com/shorts/ZsnTNZgJGyY" target="_blank">
+      <p class="card-tag">YouTube Shorts &mdash; Clicks IT Recruitment</p>
+      <p class="card-title">Insight 01</p>
+      <p class="card-arrow">Watch &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.youtube.com/shorts/1knX-HzEBdE" target="_blank">
+      <p class="card-tag">YouTube Shorts &mdash; Clicks IT Recruitment</p>
+      <p class="card-title">Insight 02</p>
+      <p class="card-arrow">Watch &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.youtube.com/shorts/gkhjuouDkZE" target="_blank">
+      <p class="card-tag">YouTube Shorts &mdash; Clicks IT</p>
+      <p class="card-title">IT Headcount Growth Forecast</p>
+      <p class="card-arrow">Watch &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/p/CpgPur9hGFH/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Victorian Academy</p>
+      <p class="card-title">International Women's Day 2023</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/academyvic/reel/C-HIa7XNRp6/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Victorian Academy</p>
+      <p class="card-title">Leadership Program Showcase</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/academyvic/reel/CsFwi-8OOlu/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Victorian Academy</p>
+      <p class="card-title">New Moe Centre Opening</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/reel/C3ZNCHiNjdo/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Clicks IT</p>
+      <p class="card-title">National Tim Tam Day</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/reel/C_zRcspMdT3/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Clicks IT</p>
+      <p class="card-title">IT Workforce Insights 2024&ndash;25</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/reel/DILBRqhzg1m/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Clicks IT</p>
+      <p class="card-title">Sydney Office Visit</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/reel/DKtBcjCJQ73/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Clicks IT</p>
+      <p class="card-title">Meet Paige Jackson</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/reel/C-ErB67sGpr/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Clicks IT</p>
+      <p class="card-title">Christmas in July</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/reel/DHKOkQ3u_oM/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Clicks IT</p>
+      <p class="card-title">Pi Day Celebration</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+  </div>
+</div>
+
+<!-- SOCIAL -->
+<div class="section-wrap" id="social">
+  <div class="section-head">
+    <h2>Social</h2>
+    <span class="tag">Concept / Copy / Design</span>
+  </div>
+
+  <div class="grid">
+
+    <a class="card" href="https://www.instagram.com/doogue_george/p/CP4OhajA_9H/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Doogue + George</p>
+      <p class="card-title">What's Worth More Than Money?</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/doogue_george/p/CPUKEb2sbft/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Doogue + George</p>
+      <p class="card-title">The Most Important Question</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/doogue_george/p/CPmM5Ivhwl9/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Doogue + George</p>
+      <p class="card-title">The One That Always Gets Asked</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/doogue_george/p/CQKQCjzNO3r/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Doogue + George</p>
+      <p class="card-title">What a Lawyer Can't Solve</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/doogue_george/p/CTixOMtFWbh/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Doogue + George</p>
+      <p class="card-title">Solicitor, Barrister or Counsel?</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/doogue_george/p/CUJV6lGLDqy/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Doogue + George</p>
+      <p class="card-title">Trust the Expert</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/doogue_george/p/CcjiRPmrDrp/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Doogue + George</p>
+      <p class="card-title">Does the Nose Know?</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/doogue_george/p/CT0lD5EBu4s/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Doogue + George</p>
+      <p class="card-title">Police Interviews &mdash; What to Expect</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/doogue_george/p/CQuCDfbBdZR/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Doogue + George</p>
+      <p class="card-title">Engage a Lawyer, Get a Result</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/p/DFWVhq8T4oJ/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Clicks IT</p>
+      <p class="card-title">Post &amp; Pray vs. Specialist Recruitment</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/p/DDf4f1-udrW/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Clicks IT</p>
+      <p class="card-title">Christmas Party Office Lore</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/p/DFte9b5s4dJ/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Clicks IT</p>
+      <p class="card-title">Discussing Salary Expectations</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/p/DGcJGo1NlOu/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Clicks IT</p>
+      <p class="card-title">Victimised by Microsoft Teams</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/academyvic/p/CyAFct1xIdR/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Victorian Academy</p>
+      <p class="card-title">World Teacher's Day 2023</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/academyvic/reel/CzDPkRwu3F2/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Victorian Academy</p>
+      <p class="card-title">Halloween for Teachers</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/p/DDLXc1ZTibP/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Clicks IT</p>
+      <p class="card-title">Spotify Wrapped Season</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/clicks_au/p/DQdmxOEEtZ4/" target="_blank">
+      <p class="card-tag">Instagram &mdash; Clicks IT</p>
+      <p class="card-title">The Recruitment Scaries</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.linkedin.com/posts/index-consultants_with-the-appointment-of-our-new-sales-director-activity-7468529265420996609-knBx" target="_blank">
+      <p class="card-tag">LinkedIn &mdash; Index Consultants</p>
+      <p class="card-title">New Sales Director Appointment</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+  </div>
+</div>
+
+<!-- HJFC -->
+<div class="section-wrap" id="hjfc">
+  <div class="section-head">
+    <h2>Heidelberg Junior FC</h2>
+    <span class="tag">Social Media Management</span>
+  </div>
+  <div class="grid">
+
+    <a class="card" href="https://www.instagram.com/reel/DX5mTL2ievi/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Heidelberg Junior FC</p>
+      <p class="card-title">150 Years of Heidelberg</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/reel/DXfjqHXjQB7/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Heidelberg Junior FC</p>
+      <p class="card-title">Vida Partnership</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/reel/DVmg4kegRlH/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Heidelberg Junior FC</p>
+      <p class="card-title">IWD &mdash; Girls Footy</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/reel/DU0GqOkEYgC/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Heidelberg Junior FC</p>
+      <p class="card-title">Season Launch Day</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/reel/DUM8IIWEbPg/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Heidelberg Junior FC</p>
+      <p class="card-title">Caminiti Returns</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/reel/DT3urh-Dyca/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Heidelberg Junior FC</p>
+      <p class="card-title">Registrations &mdash; Unleash</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/reel/DQoCRsuDMyg/" target="_blank">
+      <p class="card-tag">Instagram Reel &mdash; Heidelberg Junior FC</p>
+      <p class="card-title">Registrations Open &mdash; Roar</p>
+      <p class="card-arrow">View &rarr;</p>
+    </a>
+
+  </div>
+</div>
+
+<!-- WRITING -->
+<div class="section-wrap" id="writing">
+  <div class="section-head">
+    <h2>Writing</h2>
+    <span class="tag">Long-form</span>
+  </div>
+  <div class="grid">
+
+    <a class="card" href="https://www.criminal-lawyers.com.au/blog/criminal-justice/chris-dawson-teachers-verdict" target="_blank">
+      <p class="card-tag">Doogue + George</p>
+      <p class="card-title">The Chris Dawson Verdict</p>
+      <p class="card-sub">Criminal justice analysis</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.criminal-lawyers.com.au/blog/sex-offences/depp-vs-heard-allegations-vs-truth" target="_blank">
+      <p class="card-tag">Doogue + George</p>
+      <p class="card-title">Depp vs Heard: Allegations vs Truth</p>
+      <p class="card-sub">Legal commentary</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.criminal-lawyers.com.au/blog/criminal-law/finding-justice-on-appeal" target="_blank">
+      <p class="card-tag">Doogue + George</p>
+      <p class="card-title">Finding Justice on Appeal</p>
+      <p class="card-sub">Criminal law explainer</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.criminal-lawyers.com.au/blog/miscellaneous/its-a-sin-to-kill-a-mockingbird" target="_blank">
+      <p class="card-tag">Doogue + George</p>
+      <p class="card-title">It's a Sin to Kill a Mockingbird</p>
+      <p class="card-sub">Long-form feature</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.criminal-lawyers.com.au/blog/criminal-law/thank-you-for-not-smoking" target="_blank">
+      <p class="card-tag">Doogue + George</p>
+      <p class="card-title">Thank You for Not Smoking</p>
+      <p class="card-sub">Law and culture</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.criminal-lawyers.com.au/blog/criminal-law/the-tyson-debate-brings-history-into-the-spotlight" target="_blank">
+      <p class="card-tag">Doogue + George</p>
+      <p class="card-title">The Tyson Debate</p>
+      <p class="card-sub">Criminal law and history</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://www.criminal-lawyers.com.au/blog/criminal-law/social-media-and-the-criminal-justice-system-friend-or-foe" target="_blank">
+      <p class="card-tag">Doogue + George</p>
+      <p class="card-title">Social Media and the Criminal Justice System</p>
+      <p class="card-sub">Legal analysis</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://clicks.com.au/hiring-advice/why-we-say-boo-to-ghosting/" target="_blank">
+      <p class="card-tag">Clicks IT Recruitment</p>
+      <p class="card-title">Why We Say Boo to Ghosting</p>
+      <p class="card-sub">Hiring advice</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://clicks.com.au/hiring-advice/ai-in-tech-a-capability-layer-not-just-a-skill-vertical/" target="_blank">
+      <p class="card-tag">Clicks IT Recruitment</p>
+      <p class="card-title">AI in Tech: A Capability Layer</p>
+      <p class="card-sub">Industry insight</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://clicks.com.au/job-seeker-advice/redefining-the-job-market-in-the-age-of-ai/" target="_blank">
+      <p class="card-tag">Clicks IT Recruitment</p>
+      <p class="card-title">Redefining the Job Market in the Age of AI</p>
+      <p class="card-sub">Job seeker advice</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://clicks.com.au/wellness/the-benefits-of-continuous-learning/" target="_blank">
+      <p class="card-tag">Clicks IT Recruitment</p>
+      <p class="card-title">The Benefits of Continuous Learning</p>
+      <p class="card-sub">Wellness &amp; culture</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+    <a class="card" href="https://clicks.com.au/management-advice/things-people-say-a-list-of-gen-z-slang-to-keep-you-in-the-know/" target="_blank">
+      <p class="card-tag">Clicks IT Recruitment</p>
+      <p class="card-title">Gen Z Slang to Keep You in the Know</p>
+      <p class="card-sub">Management advice</p>
+      <p class="card-arrow">Read &rarr;</p>
+    </a>
+
+  </div>
+</div>
+
+<!-- EBOOKS -->
+<div class="section-wrap" id="ebooks">
+  <div class="section-head">
+    <h2>eBooks</h2>
+    <span class="tag">Research / Write / Design / Print</span>
+  </div>
+  <div class="ebooks-block">
+    <a class="ebook-row" href="https://www.criminal-lawyers.com.au/ebooks" target="_blank">
+      <div class="ebook-meta">
+        <p class="card-tag">Doogue + George &mdash; Criminal Defence</p>
+        <p class="card-title">Complete eBook Suite &mdash; 15 Client Publications</p>
+        <p>Research, copywriting, design, typesetting and print production. Topics spanning criminal offences, legal process, sentencing and client rights. Each publication 12&ndash;36 pages.</p>
+      </div>
+      <span class="ebook-arrow">View collection &rarr;</span>
+    </a>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Bernadette Miceli &nbsp;&mdash;&nbsp; ms.bmiceli@gmail.com &nbsp;&mdash;&nbsp; Melbourne
+</footer>
+
+</body>
+</html>
